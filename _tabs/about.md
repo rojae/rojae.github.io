@@ -2,7 +2,7 @@
 title: About
 layout: page
 icon: fas fa-info-circle
-order: 4
+order: 5
 ---
 
 # 👋 안녕하세요, 로재(rojae)입니다

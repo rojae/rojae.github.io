@@ -1,10 +1,12 @@
 ---
 title: 역삼 GFC에서 1년 - 벌써 일년
+author: rojae
 date: 2023-11-15 19:00:00 +0900
-categories: [life]
+categories: [career]
 tags: [life, career, retrospective, 지마켓, 서버개발]
 image:
   path: /assets/img/posts/2023-11-15-one-year-in-gmarket/one-year-in-gmarket.jpeg
+# <!-- post-check: tone=polite -->
 ---
 
 > 이 글은 과거 블로그에서 옮겨왔습니다.

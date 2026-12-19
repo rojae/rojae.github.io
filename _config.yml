@@ -229,3 +229,8 @@ jekyll-archives:
   permalinks:
     tag: /tags/:name/
     category: /categories/:name/
+
+# Local writing editor settings. Production builds do not load the editor.
+jekyll_admin:
+  homepage: posts
+  hidden_links: [pages, datafiles, configuration]

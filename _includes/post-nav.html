@@ -1,16 +1,38 @@
 <!-- Navigation buttons at the bottom of the post. -->
+<!-- Hidden posts link only to hidden posts, and listed posts only to listed posts. -->
+
+{% if page.hidden %}
+  {% assign nav_posts = site.posts | where_exp: 'item', 'item.hidden == true' %}
+{% else %}
+  {% assign nav_posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
+{% endif %}
+
+{% assign prev_post = nil %}
+{% assign next_post = nil %}
+
+{% for item in nav_posts %}
+  {% if item.url == page.url %}
+    {% assign prev_index = forloop.index0 | plus: 1 %}
+    {% assign prev_post = nav_posts[prev_index] %}
+    {% unless forloop.first %}
+      {% assign next_index = forloop.index0 | minus: 1 %}
+      {% assign next_post = nav_posts[next_index] %}
+    {% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
 
 <nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
   {% assign previous = site.data.locales[include.lang].post.button.previous %}
   {% assign next = site.data.locales[include.lang].post.button.next %}
 
-  {% if page.previous.url %}
+  {% if prev_post.url %}
     <a
-      href="{{ site.baseurl }}{{ page.previous.url }}"
+      href="{{ site.baseurl }}{{ prev_post.url }}"
       class="btn btn-outline-primary"
       aria-label="{{ previous }}"
     >
-      <p>{{ page.previous.title }}</p>
+      <p>{{ prev_post.title }}</p>
     </a>
   {% else %}
     <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}">
@@ -18,13 +40,13 @@
     </div>
   {% endif %}
 
-  {% if page.next.url %}
+  {% if next_post.url %}
     <a
-      href="{{ site.baseurl }}{{page.next.url}}"
+      href="{{ site.baseurl }}{{ next_post.url }}"
       class="btn btn-outline-primary"
       aria-label="{{ next }}"
     >
-      <p>{{ page.next.title }}</p>
+      <p>{{ next_post.title }}</p>
     </a>
   {% else %}
     <div class="btn btn-outline-primary disabled" aria-label="{{ next }}">

@@ -3,7 +3,7 @@ title: 티스토리에서 도망치다.
 author: rojae
 date: 2025-05-31 00:00:00 +0900
 published: true
-categories: [일상]
+categories: [life]
 tags: [블로그, github-pages, jekyll]
 image:
   path: /assets/img/posts/2025-05-31-before-blog-tistory/tistory.png

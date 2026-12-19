@@ -8,8 +8,14 @@ layout: page
 {% assign df_strftime_m = site.data.locales[lang].df.archives.strftime | default: '/ %m' %}
 {% assign df_dayjs_m = site.data.locales[lang].df.archives.dayjs | default: '/ MM' %}
 
+<!-- A tab can list a single category through its front matter. -->
+{% assign archive_posts = site.posts %}
+{% if page.archive_category %}
+  {% assign archive_posts = site.categories[page.archive_category] %}
+{% endif %}
+
 <div id="archives" class="pl-xl-3">
-  {% for post in site.posts %}
+  {% for post in archive_posts %}
     {% assign cur_year = post.date | date: '%Y' %}
 
     {% if cur_year != last_year %}
