@@ -32,6 +32,13 @@
     {% continue %}
   {% endif %}
 
+  {% comment %} Hidden posts and listed posts do not recommend each other. {% endcomment %}
+  {% assign post_hidden = post.hidden | default: false %}
+  {% assign page_hidden = page.hidden | default: false %}
+  {% if post_hidden != page_hidden %}
+    {% continue %}
+  {% endif %}
+
   {% assign score = 0 %}
 
   {% for tag in post.tags %}

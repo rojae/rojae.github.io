@@ -3,9 +3,8 @@ title: 젊은 로재씨의 슬픔 - (The Sorrows of Young Rojae, 우당탕탕 PL
 author: rojae
 date: 2025-06-18 02:16:10 +0900
 published: true
-categories: [life]
+categories: [career]
 tags: [life]
-mermaid: true
 image:
   path: /assets/img/posts/2025-06-17-the-sorrows-of-young-rojae/The-Sorrows-of-Young-Werther.jpg
 ---
