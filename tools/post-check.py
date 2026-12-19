@@ -31,6 +31,7 @@ PROMPT_RE = re.compile(r"^\{:\s*\.prompt-")
 DIALOG_RE = re.compile(r"^\*(?!\*)(?!\s)")   # 단일 * 로 시작하고 바로 글자가 오는 줄 (굵게·불릿 제외)
 IGNORE_MARK = "<!-- post-check: ignore -->"
 TONE_POLITE_RE = re.compile(r"<!--\s*post-check:\s*tone=polite\s*-->")
+BLOCK_ITEM_RE = re.compile(r"^\s*-\s+(\S.*)$")
 
 
 def split_front_matter(text):
@@ -43,20 +44,35 @@ def split_front_matter(text):
     return None, lines
 
 
+def unquote(value):
+    # 값 양끝을 감싼 같은 따옴표 한 쌍을 벗긴다.
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+        return value[1:-1]
+    return value
+
+
 def parse_front_matter(fm_lines):
     """최상위 key: value 와 image.path 만 뽑는다."""
     data = {}
     current = None
+    items = None
     for line in fm_lines:
         if not line.strip() or line.lstrip().startswith("#"):
             continue
+        # 값이 빈 키 바로 아래의 블록 목록 항목은 그 키의 값으로 모은다.
+        item = BLOCK_ITEM_RE.match(line)
+        if item and items is not None:
+            items.append(unquote(item.group(1).strip()))
+            data[current] = "[" + ", ".join(items) + "]"
+            continue
         if not line.startswith(" ") and ":" in line:
             key, _, value = line.partition(":")
-            data[key.strip()] = value.strip()
+            data[key.strip()] = unquote(value.strip())
             current = key.strip()
+            items = None if value.strip() else []
         elif current == "image" and ":" in line:
             key, _, value = line.strip().partition(":")
-            data["image." + key.strip()] = value.strip()
+            data["image." + key.strip()] = unquote(value.strip())
     return data
 
 

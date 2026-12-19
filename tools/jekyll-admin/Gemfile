@@ -1,0 +1,7 @@
+# frozen_string_literal: true
+
+# Local writing editor only. GitHub Actions builds with the root Gemfile and never reads this file.
+
+eval_gemfile File.expand_path("../../Gemfile", __dir__)
+
+gem "jekyll-admin", "~> 0.12", group: :jekyll_plugins
